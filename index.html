@@ -214,6 +214,8 @@ tbody tr:hover{background:#f7fbff}
 .stat-mini .l{font-size:10px;color:#8aa4c1;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;margin-top:2px}
 .stat-row-flex{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
 
+.search-input{padding:7px 12px;border:1.5px solid #d4e0f0;border-radius:20px;font-size:12px;background:#f9fcff;outline:none;width:200px;color:#1e2f4e}
+
 .toast{position:fixed;bottom:22px;right:22px;background:#1e3a5f;color:#fff;padding:13px 20px;border-radius:14px;box-shadow:0 14px 30px -10px rgba(0,20,60,0.4);font-size:13px;opacity:0;transform:translateY(20px);transition:0.3s;pointer-events:none;z-index:99999;max-width:340px}
 .toast.show{opacity:1;transform:translateY(0)}
 .toast.error{background:#c0392b}
@@ -273,6 +275,8 @@ tbody tr:hover{background:#f7fbff}
       <select class="lang-switch" id="langSwitch"><option value="en">EN</option><option value="ar">AR</option><option value="fr">FR</option></select>
       <div class="admin-chip"><i class="fas fa-user-shield"></i><span id="topAdminName">Admin</span></div>
       <button class="btn-top active" data-view="overview"><i class="fas fa-chart-pie"></i> <span data-i18n="nav.overview">Overview</span></button>
+      <button class="btn-top" data-view="students"><i class="fas fa-user-graduate"></i> <span data-i18n="nav.students">Students</span></button>
+      <button class="btn-top" data-view="staff"><i class="fas fa-user-tie"></i> <span data-i18n="nav.staff">Staff</span></button>
       <button class="btn-top" data-view="adminactivity"><i class="fas fa-bullhorn"></i> <span data-i18n="nav.activity">Admin Activity</span></button>
       <button class="btn-top" data-view="lecturers"><i class="fas fa-chalkboard-user"></i> <span data-i18n="nav.lecturers">Lecturers</span></button>
       <button class="btn-top btn-refresh" id="refreshBtn"><i class="fas fa-rotate-right"></i></button>
@@ -298,13 +302,55 @@ tbody tr:hover{background:#f7fbff}
         <div class="panel"><div class="panel-head"><h3><i class="fas fa-circle-half-stroke"></i> <span data-i18n="section.attendance">Today's Attendance</span></h3></div><div class="panel-body"><div class="ring-wrap"><div class="ring" id="attendanceRing"><div class="ring-inner"><div class="pct" id="ringPct">—</div><div class="lbl">Present</div></div></div><div class="ring-legend"><span><i style="background:#3a6ea5;"></i> Signed in (<span id="legendPresent">—</span>)</span><span><i style="background:#eef3fa;"></i> Absent (<span id="legendAbsent">—</span>)</span></div></div></div></div>
       </section>
 
-      <section class="panel"><div class="panel-head"><h3><i class="fas fa-address-book"></i> <span data-i18n="section.students">Students</span></h3><input type="text" id="studentSearch" placeholder="Search…" style="padding:7px 12px;border:1.5px solid #d4e0f0;border-radius:20px;font-size:12px;background:#f9fcff;outline:none;width:180px;color:#1e2f4e;" /></div><div class="panel-body no-pad"><div class="table-wrap"><table><thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Year</th><th>Present</th><th>Action</th></tr></thead><tbody id="studentTableBody"><tr><td colspan="6" class="empty-row">Loading…</td></tr></tbody></table></div></div></section>
+      <section class="panel"><div class="panel-head"><h3><i class="fas fa-address-book"></i> <span data-i18n="section.students">Students</span></h3><span class="pill blue" id="studentCount">—</span></div><div class="panel-body no-pad"><div class="table-wrap"><table><thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Year</th><th>Present</th></tr></thead><tbody id="studentTableBody"><tr><td colspan="5" class="empty-row">Loading…</td></tr></tbody></table></div></div></section>
 
-      <section class="panel"><div class="panel-head"><h3><i class="fas fa-chalkboard-user"></i> <span data-i18n="section.lecturers">Lecturers</span></h3><span class="pill purple" id="lecturerCount">—</span></div><div class="panel-body no-pad"><div class="table-wrap"><table><thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Modules</th><th>Registered</th><th>Action</th></tr></thead><tbody id="lecturerTableBody"><tr><td colspan="6" class="empty-row">Loading…</td></tr></tbody></table></div></div></section>
+      <section class="panel"><div class="panel-head"><h3><i class="fas fa-chalkboard-user"></i> <span data-i18n="section.lecturers">Lecturers</span></h3><span class="pill purple" id="lecturerCount">—</span></div><div class="panel-body no-pad"><div class="table-wrap"><table><thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Modules</th><th>Registered</th></tr></thead><tbody id="lecturerTableBody"><tr><td colspan="5" class="empty-row">Loading…</td></tr></tbody></table></div></div></section>
 
-      <section class="panel"><div class="panel-head"><h3><i class="fas fa-user-tie"></i> <span data-i18n="section.staff">Staff</span></h3><span class="pill teal" id="staffCount">—</span></div><div class="panel-body no-pad"><div class="table-wrap"><table><thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Role</th><th>Registered</th><th>Action</th></tr></thead><tbody id="staffTableBody"><tr><td colspan="6" class="empty-row">Loading…</td></tr></tbody></table></div></div></section>
+      <section class="panel"><div class="panel-head"><h3><i class="fas fa-user-tie"></i> <span data-i18n="section.staff">Staff</span></h3><span class="pill teal" id="staffCount">—</span></div><div class="panel-body no-pad"><div class="table-wrap"><table><thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Role</th><th>Registered</th></tr></thead><tbody id="staffTableBody"><tr><td colspan="5" class="empty-row">Loading…</td></tr></tbody></table></div></div></section>
 
-      <section class="panel"><div class="panel-head"><h3><i class="fas fa-user-shield"></i> <span data-i18n="section.admins">Administrators</span></h3><span class="pill orange" id="adminCount">—</span></div><div class="panel-body no-pad"><div class="table-wrap"><table><thead><tr><th>Name</th><th>ID</th><th>Role</th><th>Email</th><th>Registered</th><th>Action</th></tr></thead><tbody id="adminTableBody"><tr><td colspan="6" class="empty-row">Loading…</td></tr></tbody></table></div></div></section>
+      <section class="panel"><div class="panel-head"><h3><i class="fas fa-user-shield"></i> <span data-i18n="section.admins">Administrators</span></h3><span class="pill orange" id="adminCount">—</span></div><div class="panel-body no-pad"><div class="table-wrap"><table><thead><tr><th>Name</th><th>ID</th><th>Role</th><th>Email</th><th>Registered</th></tr></thead><tbody id="adminTableBody"><tr><td colspan="5" class="empty-row">Loading…</td></tr></tbody></table></div></div></section>
+    </div>
+
+    <!-- STUDENTS VIEW -->
+    <div class="view" id="viewStudents">
+      <section class="panel">
+        <div class="panel-head">
+          <h3><i class="fas fa-user-graduate"></i> <span data-i18n="section.students">Students</span></h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="pill blue" id="studentsViewCount">—</span>
+            <input type="text" id="studentSearchFull" class="search-input" placeholder="Search name or ID…" />
+          </div>
+        </div>
+        <div class="panel-body no-pad">
+          <div class="table-wrap" style="max-height:640px;">
+            <table>
+              <thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Year</th><th>Present</th><th>Registered</th><th>Action</th></tr></thead>
+              <tbody id="studentTableBodyFull"><tr><td colspan="7" class="empty-row">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- STAFF VIEW -->
+    <div class="view" id="viewStaff">
+      <section class="panel">
+        <div class="panel-head">
+          <h3><i class="fas fa-user-tie"></i> <span data-i18n="section.staff">Staff</span></h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="pill teal" id="staffViewCount">—</span>
+            <input type="text" id="staffSearchFull" class="search-input" placeholder="Search name or ID…" />
+          </div>
+        </div>
+        <div class="panel-body no-pad">
+          <div class="table-wrap" style="max-height:640px;">
+            <table>
+              <thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Role</th><th>Email</th><th>Phone</th><th>Registered</th><th>Action</th></tr></thead>
+              <tbody id="staffTableBodyFull"><tr><td colspan="8" class="empty-row">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- ADMIN ACTIVITY -->
@@ -391,6 +437,8 @@ const I18N = {
   'btn.publish': { en: 'Publish', ar: 'نشر', fr: 'Publier' },
   'btn.view': { en: 'View', ar: 'عرض', fr: 'Voir' },
   'nav.overview': { en: 'Overview', ar: 'نظرة عامة', fr: 'Aperçu' },
+  'nav.students': { en: 'Students', ar: 'الطلاب', fr: 'Étudiants' },
+  'nav.staff': { en: 'Staff', ar: 'الموظفون', fr: 'Personnel' },
   'nav.activity': { en: 'Admin Activity', ar: 'نشاط المسؤول', fr: 'Activité admin' },
   'nav.lecturers': { en: 'Lecturers', ar: 'المحاضرون', fr: 'Enseignants' },
   'header.admin': { en: 'Admin Dashboard', ar: 'لوحة تحكم المسؤول', fr: 'Tableau de bord admin' },
@@ -448,7 +496,7 @@ function showToast(msg, type='info'){ const e = document.getElementById('toast')
 function showError(msg){ document.getElementById('errorBox').style.display = 'flex'; document.getElementById('errorText').textContent = msg; }
 function hideError(){ document.getElementById('errorBox').style.display = 'none'; }
 
-// ---------- DATA FETCHERS (loud, not silent) ----------
+// ---------- DATA FETCHERS ----------
 async function fetchStudents(){
   const { data, error } = await supabase.from('students').select('*').order('created_at',{ascending:false});
   if (error) { console.error('fetchStudents:', error); showError('Students load error: ' + error.message); return []; }
@@ -555,14 +603,22 @@ document.getElementById('logoutBtn').addEventListener('click', logout);
 
 // VIEW SWITCH
 const navBtns = document.querySelectorAll('.btn-top[data-view]');
-const views = { overview: document.getElementById('viewOverview'), adminactivity: document.getElementById('viewAdminActivity'), lecturers: document.getElementById('viewLecturers') };
+const views = {
+  overview: document.getElementById('viewOverview'),
+  students: document.getElementById('viewStudents'),
+  staff: document.getElementById('viewStaff'),
+  adminactivity: document.getElementById('viewAdminActivity'),
+  lecturers: document.getElementById('viewLecturers')
+};
 function switchView(v){
   currentView = v;
   Object.values(views).forEach(x => x.classList.remove('active'));
-  views[v].classList.add('active');
+  if (views[v]) views[v].classList.add('active');
   navBtns.forEach(b => b.classList.toggle('active', b.dataset.view === v));
   if (v === 'adminactivity') loadAdminActivity();
   if (v === 'lecturers') populateLecSelect();
+  if (v === 'students') renderStudentTableFull();
+  if (v === 'staff') renderStaffTableFull();
 }
 navBtns.forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
 
@@ -599,35 +655,75 @@ function renderActivity(students, signins, lecturers, grades, staff, admins){
   feed.innerHTML = recent.map(e => `<div class="feed-item"><div class="feed-avatar ${e.type}">${initials(e.name)}</div><div class="feed-content"><div class="feed-title"><span class="name">${esc(e.name)}</span>${lbl[e.type]}</div><div class="feed-meta">${e.meta.map(m => `<span><i class="fas fa-circle" style="font-size:4px;vertical-align:middle;margin-right:4px;"></i>${esc(m)}</span>`).join('')}</div></div><div class="feed-time">${timeAgo(e.time)}</div></div>`).join('');
 }
 function renderStudentTable(){
-  const q = document.getElementById('studentSearch').value.trim().toLowerCase();
   const statsMap = new Map(); allStats.forEach(s => statsMap.set(s.student_id, s));
-  let rows = allStudents;
-  if (q) rows = rows.filter(s => s.full_name.toLowerCase().includes(q) || s.student_id.toLowerCase().includes(q));
+  document.getElementById('studentCount').textContent = allStudents.length + ' students';
   const tb = document.getElementById('studentTableBody');
-  if (!rows.length) { tb.innerHTML = `<tr><td colspan="6" class="empty-row">${q?'No match.':'No students.'}</td></tr>`; return; }
-  tb.innerHTML = rows.map(s => {
+  if (!allStudents.length) { tb.innerHTML = '<tr><td colspan="5" class="empty-row">No students.</td></tr>'; return; }
+  tb.innerHTML = allStudents.slice(0,20).map(s => {
     const st = statsMap.get(s.student_id);
     const present = st?.total_present_days ?? 0;
-    return `<tr><td><strong>${esc(s.full_name)}</strong></td><td>${esc(s.student_id)}</td><td><span class="pill blue">${esc(s.department)}</span></td><td>${esc(s.year)}</td><td><span class="pill ${present>0?'green':'gray'}">${present}d</span></td><td><button class="btn-delete" onclick="deletePerson('student','${s.id}','${esc(s.full_name)}')"><i class="fas fa-trash"></i> Delete</button></td></tr>`;
+    return `<tr><td><strong>${esc(s.full_name)}</strong></td><td>${esc(s.student_id)}</td><td><span class="pill blue">${esc(s.department)}</span></td><td>${esc(s.year)}</td><td><span class="pill ${present>0?'green':'gray'}">${present}d</span></td></tr>`;
   }).join('');
 }
 function renderLecturerTable(){
   const tb = document.getElementById('lecturerTableBody');
   document.getElementById('lecturerCount').textContent = allLecturers.length + ' lecturers';
-  if (!allLecturers.length) { tb.innerHTML = '<tr><td colspan="6" class="empty-row">No lecturers.</td></tr>'; return; }
-  tb.innerHTML = allLecturers.map(l => `<tr><td><strong>${esc(l.full_name)}</strong></td><td>${esc(l.lecturer_id)}</td><td><span class="pill purple">${esc(l.department)}</span></td><td>${l.module_count}</td><td>${fmtDateTime(l.created_at)}</td><td><button class="btn-delete" onclick="deletePerson('lecturer','${l.id}','${esc(l.full_name)}')"><i class="fas fa-trash"></i> Delete</button></td></tr>`).join('');
+  if (!allLecturers.length) { tb.innerHTML = '<tr><td colspan="5" class="empty-row">No lecturers.</td></tr>'; return; }
+  tb.innerHTML = allLecturers.slice(0,20).map(l => `<tr><td><strong>${esc(l.full_name)}</strong></td><td>${esc(l.lecturer_id)}</td><td><span class="pill purple">${esc(l.department)}</span></td><td>${l.module_count}</td><td>${fmtDateTime(l.created_at)}</td></tr>`).join('');
 }
 function renderStaffTable(){
   const tb = document.getElementById('staffTableBody');
   document.getElementById('staffCount').textContent = allStaff.length + ' staff';
-  if (!allStaff.length) { tb.innerHTML = '<tr><td colspan="6" class="empty-row">No staff.</td></tr>'; return; }
-  tb.innerHTML = allStaff.map(s => `<tr><td><strong>${esc(s.full_name)}</strong></td><td>${esc(s.staff_id)}</td><td><span class="pill teal">${esc(s.department)}</span></td><td>${esc(s.role)}</td><td>${fmtDateTime(s.created_at)}</td><td><button class="btn-delete" onclick="deletePerson('staff','${s.id}','${esc(s.full_name)}')"><i class="fas fa-trash"></i> Delete</button></td></tr>`).join('');
+  if (!allStaff.length) { tb.innerHTML = '<tr><td colspan="5" class="empty-row">No staff.</td></tr>'; return; }
+  tb.innerHTML = allStaff.slice(0,20).map(s => `<tr><td><strong>${esc(s.full_name)}</strong></td><td>${esc(s.staff_id)}</td><td><span class="pill teal">${esc(s.department)}</span></td><td>${esc(s.role)}</td><td>${fmtDateTime(s.created_at)}</td></tr>`).join('');
 }
 function renderAdminsTable(){
   const tb = document.getElementById('adminTableBody');
   document.getElementById('adminCount').textContent = allAdmins.length + ' admins';
-  if (!allAdmins.length) { tb.innerHTML = '<tr><td colspan="6" class="empty-row">No admins.</td></tr>'; return; }
-  tb.innerHTML = allAdmins.map(a => `<tr><td><strong>${esc(a.full_name)}</strong></td><td>${esc(a.admin_id)}</td><td><span class="pill orange">${esc(a.role)}</span></td><td>${esc(a.email||'—')}</td><td>${fmtDateTime(a.created_at)}</td><td><button class="btn-delete" onclick="deletePerson('admin','${a.id}','${esc(a.full_name)}')"><i class="fas fa-trash"></i> Delete</button></td></tr>`).join('');
+  if (!allAdmins.length) { tb.innerHTML = '<tr><td colspan="5" class="empty-row">No admins.</td></tr>'; return; }
+  tb.innerHTML = allAdmins.map(a => `<tr><td><strong>${esc(a.full_name)}</strong></td><td>${esc(a.admin_id)}</td><td><span class="pill orange">${esc(a.role)}</span></td><td>${esc(a.email||'—')}</td><td>${fmtDateTime(a.created_at)}</td></tr>`).join('');
+}
+
+// FULL-VIEW RENDERERS
+function renderStudentTableFull(){
+  const q = (document.getElementById('studentSearchFull').value || '').trim().toLowerCase();
+  const statsMap = new Map(); allStats.forEach(s => statsMap.set(s.student_id, s));
+  let rows = allStudents;
+  if (q) rows = rows.filter(s => (s.full_name||'').toLowerCase().includes(q) || (s.student_id||'').toLowerCase().includes(q));
+  document.getElementById('studentsViewCount').textContent = rows.length + ' students';
+  const tb = document.getElementById('studentTableBodyFull');
+  if (!rows.length){ tb.innerHTML = `<tr><td colspan="7" class="empty-row">${q?'No match.':'No students yet.'}</td></tr>`; return; }
+  tb.innerHTML = rows.map(s => {
+    const st = statsMap.get(s.student_id);
+    const present = st?.total_present_days ?? 0;
+    return `<tr>
+      <td><strong>${esc(s.full_name)}</strong></td>
+      <td>${esc(s.student_id)}</td>
+      <td><span class="pill blue">${esc(s.department)}</span></td>
+      <td>${esc(s.year)}</td>
+      <td><span class="pill ${present>0?'green':'gray'}">${present}d</span></td>
+      <td>${fmtDateTime(s.created_at)}</td>
+      <td><button class="btn-delete" onclick="deletePerson('student','${s.id}','${esc(s.full_name)}')"><i class="fas fa-trash"></i> Delete</button></td>
+    </tr>`;
+  }).join('');
+}
+function renderStaffTableFull(){
+  const q = (document.getElementById('staffSearchFull').value || '').trim().toLowerCase();
+  let rows = allStaff;
+  if (q) rows = rows.filter(s => (s.full_name||'').toLowerCase().includes(q) || (s.staff_id||'').toLowerCase().includes(q) || (s.department||'').toLowerCase().includes(q));
+  document.getElementById('staffViewCount').textContent = rows.length + ' staff';
+  const tb = document.getElementById('staffTableBodyFull');
+  if (!rows.length){ tb.innerHTML = `<tr><td colspan="8" class="empty-row">${q?'No match.':'No staff yet.'}</td></tr>`; return; }
+  tb.innerHTML = rows.map(s => `<tr>
+    <td><strong>${esc(s.full_name)}</strong></td>
+    <td>${esc(s.staff_id)}</td>
+    <td><span class="pill teal">${esc(s.department)}</span></td>
+    <td>${esc(s.role)}</td>
+    <td>${esc(s.email||'—')}</td>
+    <td>${esc(s.phone||'—')}</td>
+    <td>${fmtDateTime(s.created_at)}</td>
+    <td><button class="btn-delete" onclick="deletePerson('staff','${s.id}','${esc(s.full_name)}')"><i class="fas fa-trash"></i> Delete</button></td>
+  </tr>`).join('');
 }
 
 // DELETE
@@ -805,12 +901,19 @@ async function loadAll(){
     renderLecturerTable();
     renderStaffTable();
     renderAdminsTable();
+    renderStudentTableFull();
+    renderStaffTableFull();
     populateLecSelect();
   } catch (err) { showError('Could not load: ' + (err.message || err)); }
   finally { rb.classList.remove('spinning'); }
 }
-document.getElementById('refreshBtn').addEventListener('click', () => { loadAll(); if (currentView === 'adminactivity') loadAdminActivity(); if (currentView === 'lecturers' && document.getElementById('lecSelect').value) loadLecturerActivity(); });
-document.getElementById('studentSearch').addEventListener('input', renderStudentTable);
+document.getElementById('refreshBtn').addEventListener('click', () => {
+  loadAll();
+  if (currentView === 'adminactivity') loadAdminActivity();
+  if (currentView === 'lecturers' && document.getElementById('lecSelect').value) loadLecturerActivity();
+});
+document.getElementById('studentSearchFull').addEventListener('input', renderStudentTableFull);
+document.getElementById('staffSearchFull').addEventListener('input', renderStaffTableFull);
 
 document.getElementById('footerYear').textContent = new Date().getFullYear();
 applyI18n(); tickClock(); setInterval(tickClock, 1000);
