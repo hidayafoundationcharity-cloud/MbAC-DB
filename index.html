@@ -25,13 +25,11 @@ body{background:#f0f4fa;min-height:100vh;color:#1e2f4e;display:flex;flex-directi
 .auth-btn{width:100%;padding:13px;background:#1e3a5f;border:none;border-radius:30px;color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:8px;transition:0.2s}
 .auth-btn:hover{background:#2b4b77;transform:translateY(-2px)}
 .auth-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
-.auth-btn.secondary{background:#eef4fc;color:#1e3a5f;border:1px solid #d4e2f2}
 .auth-error{color:#c0392b;font-size:12.5px;margin-top:10px;text-align:center;min-height:16px;font-weight:500}
 .auth-switch{text-align:center;margin-top:14px;font-size:12.5px;color:#6e86a5}
 .auth-switch a{color:#2b7de9;font-weight:700;text-decoration:none;cursor:pointer}
 .hidden{display:none!important}
 
-/* Dashboard topbar */
 .topbar{background:linear-gradient(120deg,#1e3a5f,#2b4b77);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 6px 18px -8px rgba(10,25,50,0.5);position:sticky;top:0;z-index:100;flex-wrap:wrap}
 .topbar-left{display:flex;align-items:center;gap:12px}
 .logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#f5b942,#d98c00);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:900;font-size:16px;color:#1e2f4e}
@@ -53,8 +51,7 @@ body{background:#f0f4fa;min-height:100vh;color:#1e2f4e;display:flex;flex-directi
 @keyframes spin{to{transform:rotate(360deg)}}
 
 .main{flex:1;padding:22px 26px 36px;max-width:1500px;margin:0 auto;width:100%}
-.view{display:none}
-.view.active{display:block}
+.view{display:none}.view.active{display:block}
 
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:20px}
 .kpi-card{background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 8px 22px -12px rgba(30,50,80,0.25);border:1px solid #e7eff9;display:flex;align-items:center;gap:14px}
@@ -66,22 +63,21 @@ body{background:#f0f4fa;min-height:100vh;color:#1e2f4e;display:flex;flex-directi
 .kpi-icon.teal{background:#dcf5f0;color:#0d9b8a}
 .kpi-info .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:0.7px;color:#6e86a5;font-weight:700;margin-bottom:3px}
 .kpi-info .val{font-size:22px;font-weight:800;color:#1e2f4e;line-height:1.1}
-.kpi-info .sub{font-size:11px;color:#8aa4c1;margin-top:3px}
 
 .grid-2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:18px}
 .panel{background:#fff;border-radius:20px;box-shadow:0 8px 22px -12px rgba(30,50,80,0.22);border:1px solid #e7eff9;overflow:hidden;display:flex;flex-direction:column;margin-bottom:18px}
 .panel-head{padding:14px 20px;border-bottom:1px solid #eef3fa;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .panel-head h3{font-size:15px;font-weight:700;color:#1e2f4e;display:flex;align-items:center;gap:9px}
 .panel-head h3 i{color:#3a6ea5;font-size:16px}
-.panel-body{padding:16px 20px 18px}
-.panel-body.no-pad{padding:0}
+.panel-body{padding:16px 20px 18px}.panel-body.no-pad{padding:0}
 
-.table-wrap{overflow-x:auto;max-height:460px;overflow-y:auto}
+.table-wrap{overflow-x:auto;max-height:520px;overflow-y:auto}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 thead th{background:#f6faff;text-align:left;padding:10px 13px;font-size:10.5px;text-transform:uppercase;letter-spacing:0.6px;color:#5e7392;font-weight:700;border-bottom:1px solid #e2ebf5;position:sticky;top:0;z-index:1}
 tbody td{padding:10px 13px;border-bottom:1px solid #f0f4fa;color:#33425e}
 tbody tr:last-child td{border-bottom:none}
 tbody tr:hover{background:#f7fbff}
+tr.suspended td{background:#fff6f6;color:#8a5353}
 
 .pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.3px;text-transform:uppercase}
 .pill.green{background:#e0f7e9;color:#1e8449}
@@ -93,13 +89,20 @@ tbody tr:hover{background:#f7fbff}
 .pill.teal{background:#dcf5f0;color:#0d9b8a}
 
 .empty-row{text-align:center;color:#9bb1cc;padding:30px 14px;font-style:italic;font-size:12.5px}
-.btn-delete{background:#ffe3e3;border:none;color:#c0392b;padding:5px 10px;border-radius:9px;font-size:10.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:0.2s}
-.btn-delete:hover{background:#c0392b;color:#fff}
+
+.action-group{display:flex;gap:4px;flex-wrap:wrap}
+.btn-act{border:none;padding:5px 10px;border-radius:9px;font-size:10.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:0.2s;white-space:nowrap}
+.btn-act.suspend{background:#fff1d8;color:#b26b00}
+.btn-act.suspend:hover{background:#b26b00;color:#fff}
+.btn-act.reinstate{background:#e0f7e9;color:#1e8449}
+.btn-act.reinstate:hover{background:#1e8449;color:#fff}
+.btn-act.delete{background:#ffe3e3;color:#c0392b}
+.btn-act.delete:hover{background:#c0392b;color:#fff}
+.btn-act:disabled{opacity:0.4;cursor:not-allowed}
 
 .feed{max-height:400px;overflow-y:auto;padding:2px 0}
 .feed-item{display:flex;align-items:flex-start;gap:10px;padding:10px 20px;border-bottom:1px solid #f0f4fa}
-.feed-item:hover{background:#f7fbff}
-.feed-item:last-child{border-bottom:none}
+.feed-item:hover{background:#f7fbff}.feed-item:last-child{border-bottom:none}
 .feed-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;flex-shrink:0}
 .feed-avatar.reg{background:linear-gradient(135deg,#2b7de9,#1e5aa8)}
 .feed-avatar.check{background:linear-gradient(135deg,#1e8449,#0f5a2f)}
@@ -148,7 +151,6 @@ tbody tr:hover{background:#f7fbff}
 .btn-primary:disabled{opacity:0.6;cursor:not-allowed}
 .btn-mini{padding:4px 10px;border:none;border-radius:9px;font-size:10px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 .btn-mini.toggle{background:#fff1d8;color:#b26b00}
-.btn-mini.toggle:hover{background:#ffe4b3}
 .btn-mini.delete{background:#ffe3e3;color:#c0392b}
 .btn-mini.delete:hover{background:#c0392b;color:#fff}
 
@@ -194,11 +196,6 @@ tbody tr:hover{background:#f7fbff}
 .lec-selector label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#5e7392}
 .lec-selector select{padding:9px 14px;border:1.5px solid #d4e0f0;border-radius:12px;font-size:13px;background:#f9fcff;outline:none;color:#1e2f4e;min-width:240px}
 .lec-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
-.detail-list{list-style:none}
-.detail-list li{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed #eef3fa;font-size:12.5px}
-.detail-list li:last-child{border-bottom:none}
-.detail-list .key{color:#6e86a5;font-weight:500}
-.detail-list .val{color:#1e2f4e;font-weight:700;text-align:right;max-width:60%;word-break:break-word}
 .schedule-day{background:#f6faff;border:1px solid #e2ebf5;border-radius:12px;padding:10px 13px;margin-bottom:8px}
 .schedule-day .day-name{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#6e86a5;font-weight:700;margin-bottom:5px}
 .schedule-day .slot{font-size:12.5px;color:#1e2f4e;padding:5px 0;display:flex;justify-content:space-between;border-bottom:1px dashed #eef3fa}
@@ -216,10 +213,31 @@ tbody tr:hover{background:#f7fbff}
 
 .search-input{padding:7px 12px;border:1.5px solid #d4e0f0;border-radius:20px;font-size:12px;background:#f9fcff;outline:none;width:200px;color:#1e2f4e}
 
+/* Registrar modal */
+.reg-modal-backdrop{position:fixed;inset:0;background:rgba(10,25,45,0.6);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px}
+.reg-modal{background:#fff;border-radius:24px;padding:28px 26px;max-width:440px;width:100%;box-shadow:0 25px 60px -20px rgba(0,20,50,0.5)}
+.reg-modal h3{font-size:18px;margin-bottom:6px;color:#1e2f4e;display:flex;align-items:center;gap:10px}
+.reg-modal h3 i{color:#3a6ea5}
+.reg-modal .target-name{font-size:13px;color:#5b6f8c;margin-bottom:16px}
+.reg-modal .badge-action{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;margin-left:6px}
+.reg-modal .badge-action.suspend{background:#fff1d8;color:#b26b00}
+.reg-modal .badge-action.reinstate{background:#e0f7e9;color:#1e8449}
+.reg-modal .badge-action.delete{background:#ffe3e3;color:#c0392b}
+.reg-modal .field{margin-bottom:12px}
+.reg-modal label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#5e7392;margin-bottom:5px}
+.reg-modal input{width:100%;padding:11px 14px;border:1.5px solid #d4e0f0;border-radius:12px;font-size:14px;background:#f9fcff;outline:none;color:#1e2f4e}
+.reg-modal input:focus{border-color:#3a6ea5;background:#fff;box-shadow:0 0 0 3px rgba(58,110,165,0.12)}
+.reg-modal input.pin-input{letter-spacing:5px;text-transform:uppercase;font-weight:700;font-family:'Courier New',monospace}
+.reg-modal .modal-error{color:#c0392b;font-size:12.5px;margin-top:8px;min-height:16px;font-weight:500;text-align:center}
+.reg-modal .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.reg-modal .btn-cancel{padding:10px 20px;border:none;border-radius:30px;background:#eef4fc;color:#1e3a5f;font-size:13px;font-weight:600;cursor:pointer}
+.reg-modal .btn-confirm{padding:10px 20px;border:none;border-radius:30px;background:#1e3a5f;color:#fff;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.reg-modal .btn-confirm.danger{background:#c0392b}
+.reg-modal .btn-confirm:disabled{opacity:0.6;cursor:not-allowed}
+
 .toast{position:fixed;bottom:22px;right:22px;background:#1e3a5f;color:#fff;padding:13px 20px;border-radius:14px;box-shadow:0 14px 30px -10px rgba(0,20,60,0.4);font-size:13px;opacity:0;transform:translateY(20px);transition:0.3s;pointer-events:none;z-index:99999;max-width:340px}
 .toast.show{opacity:1;transform:translateY(0)}
-.toast.error{background:#c0392b}
-.toast.success{background:#1e8449}
+.toast.error{background:#c0392b}.toast.success{background:#1e8449}
 
 @media(max-width:1100px){.grid-2,.lec-grid,.create-form{grid-template-columns:1fr}}
 @media(max-width:600px){.topbar{padding:12px 16px}.main{padding:14px 12px 26px}}
@@ -242,7 +260,6 @@ tbody tr:hover{background:#f7fbff}
     <div class="auth-error" id="loginError"></div>
     <div class="auth-switch"><span data-i18n="auth.login.firstTime">First time here?</span> <a id="showRegister" data-i18n="auth.login.register">Register as Administrator</a></div>
   </div>
-
   <div class="auth-card hidden" id="registerCard">
     <div class="auth-brand">
       <div class="auth-logo">MbAC</div>
@@ -324,7 +341,7 @@ tbody tr:hover{background:#f7fbff}
         <div class="panel-body no-pad">
           <div class="table-wrap" style="max-height:640px;">
             <table>
-              <thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Year</th><th>Present</th><th>Registered</th><th>Action</th></tr></thead>
+              <thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Year</th><th>Status</th><th>Registered</th><th>Actions</th></tr></thead>
               <tbody id="studentTableBodyFull"><tr><td colspan="7" class="empty-row">Loading…</td></tr></tbody>
             </table>
           </div>
@@ -345,12 +362,36 @@ tbody tr:hover{background:#f7fbff}
         <div class="panel-body no-pad">
           <div class="table-wrap" style="max-height:640px;">
             <table>
-              <thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Role</th><th>Email</th><th>Phone</th><th>Registered</th><th>Action</th></tr></thead>
+              <thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Role</th><th>Status</th><th>Email</th><th>Registered</th><th>Actions</th></tr></thead>
               <tbody id="staffTableBodyFull"><tr><td colspan="8" class="empty-row">Loading…</td></tr></tbody>
             </table>
           </div>
         </div>
       </section>
+    </div>
+
+    <!-- LECTURERS VIEW (now with per-row action buttons) -->
+    <div class="view" id="viewLecturers">
+      <section class="panel">
+        <div class="panel-head">
+          <h3><i class="fas fa-chalkboard-user"></i> <span data-i18n="section.lecturers">Lecturers</span></h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="pill purple" id="lecturersViewCount">—</span>
+            <input type="text" id="lecturerSearchFull" class="search-input" placeholder="Search name or ID…" />
+          </div>
+        </div>
+        <div class="panel-body no-pad">
+          <div class="table-wrap" style="max-height:440px;">
+            <table>
+              <thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Modules</th><th>Status</th><th>Registered</th><th>Actions</th></tr></thead>
+              <tbody id="lecturerTableBodyFull"><tr><td colspan="7" class="empty-row">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="lec-selector"><label><i class="fas fa-user-tie"></i> <span data-i18n="section.selectLecturer">Select Lecturer</span></label><select id="lecSelect"><option value="">— Loading… —</option></select><button class="btn-top" id="loadLecBtn" style="background:#1e3a5f;color:#fff;padding:9px 18px;"><i class="fas fa-eye"></i> <span data-i18n="btn.view">View</span></button></div>
+      <div id="lecActivityWrap"><div class="panel"><div class="panel-body" style="text-align:center;padding:40px;color:#8aa4c1;"><i class="fas fa-chalkboard-user" style="font-size:36px;opacity:0.4;margin-bottom:12px;"></i><div style="font-size:13px;font-style:italic;">Select a lecturer above.</div></div></div></div>
     </div>
 
     <!-- ADMIN ACTIVITY -->
@@ -388,15 +429,32 @@ tbody tr:hover{background:#f7fbff}
         </div>
       </div><div class="panel-body" id="publishedList"><div class="loading"><i class="fas fa-spinner"></i> Loading…</div></div></div>
     </div>
-
-    <!-- LECTURER VIEW -->
-    <div class="view" id="viewLecturers">
-      <div class="lec-selector"><label><i class="fas fa-user-tie"></i> <span data-i18n="section.selectLecturer">Select Lecturer</span></label><select id="lecSelect"><option value="">— Loading… —</option></select><button class="btn-top" id="loadLecBtn" style="background:#1e3a5f;color:#fff;padding:9px 18px;"><i class="fas fa-eye"></i> <span data-i18n="btn.view">View</span></button></div>
-      <div id="lecActivityWrap"><div class="panel"><div class="panel-body" style="text-align:center;padding:40px;color:#8aa4c1;"><i class="fas fa-chalkboard-user" style="font-size:36px;opacity:0.4;margin-bottom:12px;"></i><div style="font-size:13px;font-style:italic;">Select a lecturer above.</div></div></div></div>
-    </div>
   </main>
 
   <footer class="footer"><strong>MbAC Admin Dashboard</strong> — © <span id="footerYear"></span> Malik bin Anas College of West Africa</footer>
+</div>
+
+<!-- Registrar action modal -->
+<div id="registrarModal" class="reg-modal-backdrop hidden">
+  <div class="reg-modal">
+    <h3><i class="fas fa-user-shield"></i> Registrar Approval Required
+      <span class="badge-action" id="regActionBadge">—</span>
+    </h3>
+    <div class="target-name" id="regTargetName">—</div>
+    <div class="field">
+      <label>Registrar Full Name</label>
+      <input type="text" id="regModalName" autocomplete="off" placeholder="e.g. Jane Doe" />
+    </div>
+    <div class="field">
+      <label>Registrar Action PIN (7 characters)</label>
+      <input type="text" id="regModalPin" class="pin-input" maxlength="7" autocomplete="off" placeholder="XXXXXXX" />
+    </div>
+    <div class="modal-error" id="regModalError"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="regModalCancel">Cancel</button>
+      <button class="btn-confirm" id="regModalConfirm"><i class="fas fa-check"></i> Confirm</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -469,7 +527,6 @@ let currentLang = 'en';
 function t(key){ const e = I18N[key]; if (!e) return key; return e[currentLang] || e.en || key; }
 function applyI18n(){
   document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => el.placeholder = t(el.dataset.i18nPlaceholder));
   document.documentElement.lang = currentLang;
   document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
 }
@@ -480,7 +537,7 @@ function tickClock(){
 }
 document.getElementById('langSwitch').addEventListener('change', e => {
   currentLang = e.target.value; applyI18n(); tickClock();
-  if (currentAdmin) { renderPublishedList(); }
+  if (currentAdmin) renderPublishedList();
 });
 
 // STATE
@@ -616,7 +673,7 @@ function switchView(v){
   if (views[v]) views[v].classList.add('active');
   navBtns.forEach(b => b.classList.toggle('active', b.dataset.view === v));
   if (v === 'adminactivity') loadAdminActivity();
-  if (v === 'lecturers') populateLecSelect();
+  if (v === 'lecturers') { populateLecSelect(); renderLecturerTableFull(); }
   if (v === 'students') renderStudentTableFull();
   if (v === 'staff') renderStaffTableFull();
 }
@@ -684,7 +741,21 @@ function renderAdminsTable(){
   tb.innerHTML = allAdmins.map(a => `<tr><td><strong>${esc(a.full_name)}</strong></td><td>${esc(a.admin_id)}</td><td><span class="pill orange">${esc(a.role)}</span></td><td>${esc(a.email||'—')}</td><td>${fmtDateTime(a.created_at)}</td></tr>`).join('');
 }
 
-// FULL-VIEW RENDERERS
+// Action button HTML helper
+function actionButtons(type, id, name, suspended){
+  const btnLabel = suspended ? 'Re-instate' : 'Suspend';
+  const btnClass = suspended ? 'reinstate' : 'suspend';
+  const btnIcon  = suspended ? 'rotate-left' : 'ban';
+  return `<div class="action-group">
+    <button class="btn-act ${btnClass}" onclick="openRegistrarAction('${btnClass}','${type}','${id}','${esc(name).replace(/'/g,'&#39;')}')">
+      <i class="fas fa-${btnIcon}"></i> ${btnLabel}
+    </button>
+    <button class="btn-act delete" onclick="openRegistrarAction('delete','${type}','${id}','${esc(name).replace(/'/g,'&#39;')}')">
+      <i class="fas fa-trash"></i> Delete
+    </button>
+  </div>`;
+}
+
 function renderStudentTableFull(){
   const q = (document.getElementById('studentSearchFull').value || '').trim().toLowerCase();
   const statsMap = new Map(); allStats.forEach(s => statsMap.set(s.student_id, s));
@@ -696,14 +767,15 @@ function renderStudentTableFull(){
   tb.innerHTML = rows.map(s => {
     const st = statsMap.get(s.student_id);
     const present = st?.total_present_days ?? 0;
-    return `<tr>
+    const sus = !!s.suspended;
+    return `<tr class="${sus?'suspended':''}">
       <td><strong>${esc(s.full_name)}</strong></td>
       <td>${esc(s.student_id)}</td>
       <td><span class="pill blue">${esc(s.department)}</span></td>
       <td>${esc(s.year)}</td>
-      <td><span class="pill ${present>0?'green':'gray'}">${present}d</span></td>
+      <td>${sus ? '<span class="pill red">SUSPENDED</span>' : `<span class="pill ${present>0?'green':'gray'}">${present}d present</span>`}</td>
       <td>${fmtDateTime(s.created_at)}</td>
-      <td><button class="btn-delete" onclick="deletePerson('student','${s.id}','${esc(s.full_name)}')"><i class="fas fa-trash"></i> Delete</button></td>
+      <td>${actionButtons('student', s.id, s.full_name, sus)}</td>
     </tr>`;
   }).join('');
 }
@@ -714,30 +786,107 @@ function renderStaffTableFull(){
   document.getElementById('staffViewCount').textContent = rows.length + ' staff';
   const tb = document.getElementById('staffTableBodyFull');
   if (!rows.length){ tb.innerHTML = `<tr><td colspan="8" class="empty-row">${q?'No match.':'No staff yet.'}</td></tr>`; return; }
-  tb.innerHTML = rows.map(s => `<tr>
-    <td><strong>${esc(s.full_name)}</strong></td>
-    <td>${esc(s.staff_id)}</td>
-    <td><span class="pill teal">${esc(s.department)}</span></td>
-    <td>${esc(s.role)}</td>
-    <td>${esc(s.email||'—')}</td>
-    <td>${esc(s.phone||'—')}</td>
-    <td>${fmtDateTime(s.created_at)}</td>
-    <td><button class="btn-delete" onclick="deletePerson('staff','${s.id}','${esc(s.full_name)}')"><i class="fas fa-trash"></i> Delete</button></td>
-  </tr>`).join('');
+  tb.innerHTML = rows.map(s => {
+    const sus = !!s.suspended;
+    return `<tr class="${sus?'suspended':''}">
+      <td><strong>${esc(s.full_name)}</strong></td>
+      <td>${esc(s.staff_id)}</td>
+      <td><span class="pill teal">${esc(s.department)}</span></td>
+      <td>${esc(s.role)}${s.is_registrar ? ' <span class="pill orange">REGISTRAR</span>' : ''}</td>
+      <td>${sus ? '<span class="pill red">SUSPENDED</span>' : '<span class="pill green">Active</span>'}</td>
+      <td>${esc(s.email||'—')}</td>
+      <td>${fmtDateTime(s.created_at)}</td>
+      <td>${actionButtons('staff', s.id, s.full_name, sus)}</td>
+    </tr>`;
+  }).join('');
+}
+function renderLecturerTableFull(){
+  const q = (document.getElementById('lecturerSearchFull').value || '').trim().toLowerCase();
+  let rows = allLecturers;
+  if (q) rows = rows.filter(l => (l.full_name||'').toLowerCase().includes(q) || (l.lecturer_id||'').toLowerCase().includes(q));
+  document.getElementById('lecturersViewCount').textContent = rows.length + ' lecturers';
+  const tb = document.getElementById('lecturerTableBodyFull');
+  if (!rows.length){ tb.innerHTML = `<tr><td colspan="7" class="empty-row">${q?'No match.':'No lecturers yet.'}</td></tr>`; return; }
+  tb.innerHTML = rows.map(l => {
+    const sus = !!l.suspended;
+    return `<tr class="${sus?'suspended':''}">
+      <td><strong>${esc(l.full_name)}</strong></td>
+      <td>${esc(l.lecturer_id)}</td>
+      <td><span class="pill purple">${esc(l.department)}</span></td>
+      <td>${l.module_count}</td>
+      <td>${sus ? '<span class="pill red">SUSPENDED</span>' : '<span class="pill green">Active</span>'}</td>
+      <td>${fmtDateTime(l.created_at)}</td>
+      <td>${actionButtons('lecturer', l.id, l.full_name, sus)}</td>
+    </tr>`;
+  }).join('');
 }
 
-// DELETE
-window.deletePerson = async (type, uuid, name) => {
-  if (!confirm(`Delete "${name}"?\n\nThis removes all their registration, logins, grades, attendance, and modules permanently.`)) return;
-  try {
-    const { data, error } = await supabase.rpc('delete_person',{p_type:type,p_uuid:uuid});
-    if (error) throw error;
-    if (!data[0].success) { showToast(data[0].message, 'error'); return; }
-    showToast(`Deleted ${name}.`, 'success');
-    await loadAll();
-    if (currentView === 'adminactivity') await loadAdminActivity();
-  } catch (err) { showToast(err.message || 'Delete failed.', 'error'); }
+// -------- REGISTRAR ACTION MODAL --------
+let pendingAction = null; // { action, type, id, name }
+const regModal = document.getElementById('registrarModal');
+
+window.openRegistrarAction = (action, type, id, name) => {
+  pendingAction = { action, type, id, name };
+  const badge = document.getElementById('regActionBadge');
+  badge.textContent = action;
+  badge.className = 'badge-action ' + (action === 'delete' ? 'delete' : action);
+  const verb = action === 'suspend' ? 'Suspend' : action === 'reinstate' ? 'Re-instate' : 'Delete';
+  document.getElementById('regTargetName').innerHTML =
+    `${verb} <strong>${esc(name)}</strong> (${type}). Enter the registrar's credentials to approve.`;
+  document.getElementById('regModalName').value = '';
+  document.getElementById('regModalPin').value = '';
+  document.getElementById('regModalError').textContent = '';
+  document.getElementById('regModalConfirm').classList.toggle('danger', action === 'delete');
+  regModal.classList.remove('hidden');
+  setTimeout(() => document.getElementById('regModalName').focus(), 50);
 };
+
+document.getElementById('regModalCancel').addEventListener('click', () => {
+  regModal.classList.add('hidden');
+  pendingAction = null;
+});
+document.getElementById('regModalPin').addEventListener('input', e => {
+  e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,7);
+});
+document.getElementById('regModalConfirm').addEventListener('click', async () => {
+  if (!pendingAction) return;
+  const name = document.getElementById('regModalName').value.trim();
+  const pin  = document.getElementById('regModalPin').value.trim().toUpperCase();
+  const errEl = document.getElementById('regModalError');
+  errEl.textContent = '';
+  if (!name || !pin) { errEl.textContent = 'Both fields are required.'; return; }
+  if (pin.length !== 7) { errEl.textContent = 'PIN must be exactly 7 characters.'; return; }
+  const btn = document.getElementById('regModalConfirm');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying…';
+  try {
+    const { data, error } = await supabase.rpc('registrar_action', {
+      p_registrar_name: name,
+      p_pin: pin,
+      p_action: pendingAction.action,
+      p_type: pendingAction.type,
+      p_target_uuid: pendingAction.id
+    });
+    if (error) throw error;
+    const r = Array.isArray(data) ? data[0] : data;
+    if (!r || !r.success) { errEl.textContent = (r?.message) || 'Action failed.'; return; }
+    regModal.classList.add('hidden');
+    showToast(r.message, 'success');
+    pendingAction = null;
+    await loadAll();
+    if (currentView === 'students') renderStudentTableFull();
+    if (currentView === 'staff') renderStaffTableFull();
+    if (currentView === 'lecturers') renderLecturerTableFull();
+  } catch (err) {
+    errEl.textContent = err.message || 'Action failed.';
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-check"></i> Confirm';
+  }
+});
+
+// Legacy delete hook (kept for any old inline calls)
+window.deletePerson = (type, id, name) => window.openRegistrarAction('delete', type, id, name);
 
 // ADMIN ACTIVITY
 async function loadAdminActivity(){
@@ -845,7 +994,7 @@ document.getElementById('publishBtn').addEventListener('click', async () => {
   finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> <span data-i18n="btn.publish">Publish</span>'; applyI18n(); }
 });
 
-// LECTURER VIEW
+// LECTURER DETAIL VIEW (bottom of Lecturers tab)
 function populateLecSelect(){
   const sel = document.getElementById('lecSelect');
   if (!allLecturers.length) { sel.innerHTML = '<option value="">— No lecturers —</option>'; return; }
@@ -903,6 +1052,7 @@ async function loadAll(){
     renderAdminsTable();
     renderStudentTableFull();
     renderStaffTableFull();
+    renderLecturerTableFull();
     populateLecSelect();
   } catch (err) { showError('Could not load: ' + (err.message || err)); }
   finally { rb.classList.remove('spinning'); }
@@ -914,6 +1064,7 @@ document.getElementById('refreshBtn').addEventListener('click', () => {
 });
 document.getElementById('studentSearchFull').addEventListener('input', renderStudentTableFull);
 document.getElementById('staffSearchFull').addEventListener('input', renderStaffTableFull);
+document.getElementById('lecturerSearchFull').addEventListener('input', renderLecturerTableFull);
 
 document.getElementById('footerYear').textContent = new Date().getFullYear();
 applyI18n(); tickClock(); setInterval(tickClock, 1000);
