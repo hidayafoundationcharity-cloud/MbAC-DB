@@ -50,6 +50,11 @@ body{background:#f0f4fa;min-height:100vh;color:#1e2f4e;display:flex;flex-directi
 .btn-refresh.spinning i{animation:spin 0.9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* Location Logs header button + badge */
+#openLogsBtn{position:relative;background:rgba(245,185,66,0.18);border-color:rgba(245,185,66,0.55)}
+#openLogsBtn:hover{background:rgba(245,185,66,0.3)}
+#openLogsBtn .log-badge{display:inline-block;background:#f5b942;color:#1e2f4e;font-size:10px;font-weight:800;padding:1px 7px;border-radius:20px;margin-left:5px;line-height:1.5}
+
 .main{flex:1;padding:22px 26px 36px;max-width:1500px;margin:0 auto;width:100%}
 .view{display:none}.view.active{display:block}
 
@@ -250,16 +255,21 @@ tr.suspended td{background:#fff6f6;color:#8a5353}
 .daily-card .d-role .sub{font-size:10.5px;color:#8aa4c1;margin-left:4px}
 
 .log-modal-backdrop{position:fixed;inset:0;background:rgba(10,25,45,0.6);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px}
-.log-modal{background:#fff;border-radius:22px;padding:24px;max-width:1100px;width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 25px 60px -20px rgba(0,20,50,0.5)}
+.log-modal{background:#fff;border-radius:22px;padding:24px;max-width:1150px;width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 25px 60px -20px rgba(0,20,50,0.5)}
 .log-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .log-modal-head h3{font-size:17px;color:#1e2f4e;display:flex;align-items:center;gap:9px}
 .log-modal-head h3 i{color:#3a6ea5}
 .log-modal-body{overflow:auto;border:1px solid #e7eff9;border-radius:14px}
-.log-modal table{min-width:900px}
-.log-modal td.addr{max-width:220px;word-break:break-word}
-.log-modal .geo-pill{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700}
+.log-modal table{min-width:1000px}
+.log-modal td.addr{max-width:240px;word-break:break-word}
+.log-modal td.addr .city{font-weight:700;color:#1e2f4e;display:block;margin-bottom:2px}
+.log-modal td.addr .region{font-size:11px;color:#5b6f8c}
+.log-modal .geo-pill{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700;margin-left:4px}
 .log-modal .geo-pill.ok{background:#e0f7e9;color:#1e8449}
 .log-modal .geo-pill.no{background:#ffe3e3;color:#c0392b}
+.log-modal .coord{font-family:'Courier New',monospace;font-size:11.5px;background:#f6faff;padding:3px 8px;border-radius:8px;color:#1e3a5f;font-weight:600}
+.log-modal .map-link{font-size:10.5px;color:#2b7de9;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:3px;margin-top:3px}
+.log-modal .map-link:hover{text-decoration:underline}
 
 @media(max-width:1100px){.grid-2,.lec-grid,.create-form{grid-template-columns:1fr}}
 @media(max-width:600px){.topbar{padding:12px 16px}.main{padding:14px 12px 26px}}
@@ -318,7 +328,11 @@ tr.suspended td{background:#fff6f6;color:#8a5353}
       <button class="btn-top" data-view="staff"><i class="fas fa-user-tie"></i> <span data-i18n="nav.staff">Staff</span></button>
       <button class="btn-top" data-view="adminactivity"><i class="fas fa-bullhorn"></i> <span data-i18n="nav.activity">Admin Activity</span></button>
       <button class="btn-top" data-view="lecturers"><i class="fas fa-chalkboard-user"></i> <span data-i18n="nav.lecturers">Lecturers</span></button>
-      <button class="btn-top" id="openLogsBtn"><i class="fas fa-map-location-dot"></i> <span>Location Logs</span></button>
+      <button class="btn-top" id="openLogsBtn" title="View all user locations & coordinates">
+        <i class="fas fa-map-location-dot"></i>
+        <span>Location Logs</span>
+        <span class="log-badge" id="logBadge" style="display:none;">0</span>
+      </button>
       <button class="btn-top btn-refresh" id="refreshBtn"><i class="fas fa-rotate-right"></i></button>
       <button class="btn-top logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span data-i18n="btn.logout">Logout</span></button>
     </div>
@@ -497,7 +511,7 @@ tr.suspended td{background:#fff6f6;color:#8a5353}
 <div id="logModal" class="log-modal-backdrop hidden">
   <div class="log-modal">
     <div class="log-modal-head">
-      <h3><i class="fas fa-map-location-dot"></i> All User Location Logs</h3>
+      <h3><i class="fas fa-map-location-dot"></i> All User Location Logs <span style="font-weight:400;font-size:11px;color:#8aa4c1;">— physical location + coordinates</span></h3>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
         <span class="pill blue" id="logModalCount">—</span>
         <button class="btn-cancel" id="logModalClose" style="padding:8px 18px;border:none;border-radius:30px;background:#eef4fc;color:#1e3a5f;font-size:13px;font-weight:600;cursor:pointer;">Close</button>
@@ -507,8 +521,8 @@ tr.suspended td{background:#fff6f6;color:#8a5353}
       <table>
         <thead>
           <tr>
-            <th>Date</th><th>Time</th><th>Role</th><th>Location</th>
-            <th>Lat / Lon</th><th>Accuracy</th><th>Device</th>
+            <th>Date</th><th>Time</th><th>Role</th><th>Physical Location</th>
+            <th>Coordinates</th><th>Accuracy</th><th>Device</th>
           </tr>
         </thead>
         <tbody id="logModalBody">
@@ -718,6 +732,7 @@ function showDashboard(){
   switchView('overview');
   loadAll();
   refreshDailyRegistration();
+  refreshLogBadge();
 }
 function logout(){
   currentAdmin = null;
@@ -814,7 +829,6 @@ function renderAdminsTable(){
   tb.innerHTML = allAdmins.map(a => `<tr><td><strong>${esc(a.full_name)}</strong></td><td>${esc(a.admin_id)}</td><td><span class="pill orange">${esc(a.role)}</span></td><td>${esc(a.email||'—')}</td><td>${fmtDateTime(a.created_at)}</td></tr>`).join('');
 }
 
-// Action button HTML helper
 function actionButtons(type, id, name, suspended){
   const btnLabel = suspended ? 'Re-instate' : 'Suspend';
   const btnClass = suspended ? 'reinstate' : 'suspend';
@@ -931,6 +945,25 @@ function renderDailyRegistration(rows){
 async function refreshDailyRegistration(){
   const rows = await fetchDailyRegistration();
   renderDailyRegistration(rows);
+}
+
+// NEW: fills the header badge with today's total log count
+async function refreshLogBadge(){
+  try {
+    const rows = await fetchDailyRegistration();
+    const today = new Date().toISOString().slice(0,10);
+    const todayTotal = rows
+      .filter(r => r.day === today)
+      .reduce((s, r) => s + Number(r.total), 0);
+    const badge = document.getElementById('logBadge');
+    if (!badge) return;
+    if (todayTotal > 0) {
+      badge.textContent = todayTotal;
+      badge.style.display = 'inline-block';
+    } else {
+      badge.style.display = 'none';
+    }
+  } catch(e) { /* silent */ }
 }
 
 // -------- REGISTRAR ACTION MODAL --------
@@ -1166,13 +1199,17 @@ document.getElementById('openLogsBtn').addEventListener('click', async () => {
     const dateStr = d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
     const timeStr = d.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', second:'2-digit' });
     const hasGeo = r.latitude != null && r.longitude != null;
-    const locParts = [r.city, r.region, r.country].filter(Boolean);
-    const locStr = locParts.length ? locParts.join(', ') : (hasGeo ? '—' : 'No GPS');
+    const cityParts = [r.city, r.region].filter(Boolean);
+    const cityStr = cityParts.length ? cityParts.join(', ') : '';
+    const countryStr = r.country ? r.country : '';
+    const locHTML = (cityStr || countryStr)
+      ? `${cityStr ? `<span class="city">${esc(cityStr)}</span>` : ''}${countryStr ? `<span class="region">${esc(countryStr)}</span>` : ''}`
+      : (hasGeo ? '<span class="region">—</span>' : '<span class="region">No GPS</span>');
     const geoPill = hasGeo
       ? `<span class="geo-pill ok">GPS</span>`
       : `<span class="geo-pill no">No GPS</span>`;
-    const latLon = hasGeo
-      ? `${Number(r.latitude).toFixed(4)}, ${Number(r.longitude).toFixed(4)}`
+    const latLonHTML = hasGeo
+      ? `<span class="coord">${Number(r.latitude).toFixed(4)}, ${Number(r.longitude).toFixed(4)}</span><br><a class="map-link" href="https://www.google.com/maps?q=${r.latitude},${r.longitude}" target="_blank" rel="noopener"><i class="fas fa-map-pin"></i> Open in Maps</a>`
       : '—';
     const acc = r.accuracy_m != null ? Math.round(r.accuracy_m) + ' m' : '—';
     const dev = [
@@ -1183,8 +1220,8 @@ document.getElementById('openLogsBtn').addEventListener('click', async () => {
       <td>${esc(dateStr)}</td>
       <td>${esc(timeStr)}</td>
       <td><span class="pill ${r.role==='Student'?'blue':r.role==='Lecturer'?'purple':r.role==='Staff'?'teal':'gray'}">${esc(r.role)}</span></td>
-      <td class="addr">${esc(locStr)} ${geoPill}</td>
-      <td>${esc(latLon)}</td>
+      <td class="addr">${locHTML} ${geoPill}</td>
+      <td>${latLonHTML}</td>
       <td>${esc(acc)}</td>
       <td style="font-size:11px;color:#5b6f8c;">${esc(dev)}</td>
     </tr>`;
@@ -1221,6 +1258,7 @@ async function loadAll(){
 document.getElementById('refreshBtn').addEventListener('click', () => {
   loadAll();
   refreshDailyRegistration();
+  refreshLogBadge();
   if (currentView === 'adminactivity') loadAdminActivity();
   if (currentView === 'lecturers' && document.getElementById('lecSelect').value) loadLecturerActivity();
 });
