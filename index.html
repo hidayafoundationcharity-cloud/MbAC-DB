@@ -239,9 +239,7 @@ tr.suspended td{background:#fff6f6;color:#8a5353}
 .toast.show{opacity:1;transform:translateY(0)}
 .toast.error{background:#c0392b}.toast.success{background:#1e8449}
 
-@media(max-width:1100px){.grid-2,.lec-grid,.create-form{grid-template-columns:1fr}}
-@media(max-width:600px){.topbar{padding:12px 16px}.main{padding:14px 12px 26px}}
-  /* ===== Daily Registration + Location Logs ===== */
+/* ===== Daily Registration + Location Logs ===== */
 .daily-reg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .daily-card{background:#f6faff;border:1px solid #e2ebf5;border-radius:14px;padding:14px 16px}
 .daily-card .d-day{font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#5e7392;margin-bottom:8px}
@@ -262,6 +260,9 @@ tr.suspended td{background:#fff6f6;color:#8a5353}
 .log-modal .geo-pill{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700}
 .log-modal .geo-pill.ok{background:#e0f7e9;color:#1e8449}
 .log-modal .geo-pill.no{background:#ffe3e3;color:#c0392b}
+
+@media(max-width:1100px){.grid-2,.lec-grid,.create-form{grid-template-columns:1fr}}
+@media(max-width:600px){.topbar{padding:12px 16px}.main{padding:14px 12px 26px}}
 </style>
 </head>
 <body>
@@ -317,6 +318,7 @@ tr.suspended td{background:#fff6f6;color:#8a5353}
       <button class="btn-top" data-view="staff"><i class="fas fa-user-tie"></i> <span data-i18n="nav.staff">Staff</span></button>
       <button class="btn-top" data-view="adminactivity"><i class="fas fa-bullhorn"></i> <span data-i18n="nav.activity">Admin Activity</span></button>
       <button class="btn-top" data-view="lecturers"><i class="fas fa-chalkboard-user"></i> <span data-i18n="nav.lecturers">Lecturers</span></button>
+      <button class="btn-top" id="openLogsBtn"><i class="fas fa-map-location-dot"></i> <span>Location Logs</span></button>
       <button class="btn-top btn-refresh" id="refreshBtn"><i class="fas fa-rotate-right"></i></button>
       <button class="btn-top logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span data-i18n="btn.logout">Logout</span></button>
     </div>
@@ -338,6 +340,19 @@ tr.suspended td{background:#fff6f6;color:#8a5353}
       <section class="grid-2">
         <div class="panel"><div class="panel-head"><h3><i class="fas fa-bolt"></i> <span data-i18n="section.activity">Recent Activity</span></h3><span class="pill gray" id="feedCount">—</span></div><div class="feed" id="activityFeed"><div class="loading"><i class="fas fa-spinner"></i> Loading…</div></div></div>
         <div class="panel"><div class="panel-head"><h3><i class="fas fa-circle-half-stroke"></i> <span data-i18n="section.attendance">Today's Attendance</span></h3></div><div class="panel-body"><div class="ring-wrap"><div class="ring" id="attendanceRing"><div class="ring-inner"><div class="pct" id="ringPct">—</div><div class="lbl">Present</div></div></div><div class="ring-legend"><span><i style="background:#3a6ea5;"></i> Signed in (<span id="legendPresent">—</span>)</span><span><i style="background:#eef3fa;"></i> Absent (<span id="legendAbsent">—</span>)</span></div></div></div></div>
+      </section>
+
+      <!-- DAILY REGISTRATION (from access_logs) -->
+      <section class="panel">
+        <div class="panel-head">
+          <h3><i class="fas fa-calendar-plus"></i> Daily Registration <small style="font-weight:400;font-size:11px;color:#8aa4c1;">— page opens logged to Supabase</small></h3>
+          <span class="pill blue" id="dailyRegCount">—</span>
+        </div>
+        <div class="panel-body">
+          <div id="dailyRegGrid" class="daily-reg-grid">
+            <div class="loading"><i class="fas fa-spinner"></i> Loading…</div>
+          </div>
+        </div>
       </section>
 
       <section class="panel"><div class="panel-head"><h3><i class="fas fa-address-book"></i> <span data-i18n="section.students">Students</span></h3><span class="pill blue" id="studentCount">—</span></div><div class="panel-body no-pad"><div class="table-wrap"><table><thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Year</th><th>Present</th></tr></thead><tbody id="studentTableBody"><tr><td colspan="5" class="empty-row">Loading…</td></tr></tbody></table></div></div></section>
@@ -391,7 +406,7 @@ tr.suspended td{background:#fff6f6;color:#8a5353}
       </section>
     </div>
 
-    <!-- LECTURERS VIEW (now with per-row action buttons) -->
+    <!-- LECTURERS VIEW -->
     <div class="view" id="viewLecturers">
       <section class="panel">
         <div class="panel-head">
@@ -474,6 +489,32 @@ tr.suspended td{background:#fff6f6;color:#8a5353}
     <div class="modal-actions">
       <button class="btn-cancel" id="regModalCancel">Cancel</button>
       <button class="btn-confirm" id="regModalConfirm"><i class="fas fa-check"></i> Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Location Logs modal -->
+<div id="logModal" class="log-modal-backdrop hidden">
+  <div class="log-modal">
+    <div class="log-modal-head">
+      <h3><i class="fas fa-map-location-dot"></i> All User Location Logs</h3>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <span class="pill blue" id="logModalCount">—</span>
+        <button class="btn-cancel" id="logModalClose" style="padding:8px 18px;border:none;border-radius:30px;background:#eef4fc;color:#1e3a5f;font-size:13px;font-weight:600;cursor:pointer;">Close</button>
+      </div>
+    </div>
+    <div class="log-modal-body">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th><th>Time</th><th>Role</th><th>Location</th>
+            <th>Lat / Lon</th><th>Accuracy</th><th>Device</th>
+          </tr>
+        </thead>
+        <tbody id="logModalBody">
+          <tr><td colspan="7" class="empty-row">Loading…</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </div>
@@ -620,6 +661,16 @@ async function fetchPresence(){
   if (error) { console.error('fetchPresence:', error); return null; }
   return data;
 }
+async function fetchDailyRegistration(){
+  const { data, error } = await supabase.rpc('daily_registration_summary');
+  if (error) { console.error('daily_registration_summary:', error); return []; }
+  return data || [];
+}
+async function fetchAccessLogs(limit = 500){
+  const { data, error } = await supabase.rpc('list_access_logs', { p_limit: limit });
+  if (error) { console.error('list_access_logs:', error); return []; }
+  return data || [];
+}
 
 // AUTH
 document.getElementById('showRegister').addEventListener('click', () => { document.getElementById('loginCard').classList.add('hidden'); document.getElementById('registerCard').classList.remove('hidden'); });
@@ -666,6 +717,7 @@ function showDashboard(){
   document.getElementById('topAdminName').textContent = currentAdmin.full_name + ' (' + currentAdmin.admin_id + ')';
   switchView('overview');
   loadAll();
+  refreshDailyRegistration();
 }
 function logout(){
   currentAdmin = null;
@@ -842,8 +894,47 @@ function renderLecturerTableFull(){
   }).join('');
 }
 
+// -------- DAILY REGISTRATION RENDERER --------
+function renderDailyRegistration(rows){
+  const grid = document.getElementById('dailyRegGrid');
+  const badge = document.getElementById('dailyRegCount');
+  if (!rows.length) {
+    badge.textContent = '0';
+    grid.innerHTML = '<div class="empty-row">No registrations logged yet.</div>';
+    return;
+  }
+  const byDay = new Map();
+  rows.forEach(r => {
+    const d = r.day;
+    if (!byDay.has(d)) byDay.set(d, []);
+    byDay.get(d).push(r);
+  });
+  const days = [...byDay.keys()].sort((a,b) => (a < b ? 1 : -1)).slice(0, 7);
+  const totalAll = rows.reduce((s, r) => s + Number(r.total), 0);
+  badge.textContent = totalAll + ' total';
+
+  grid.innerHTML = days.map(day => {
+    const items = byDay.get(day);
+    const dayTotal = items.reduce((s, r) => s + Number(r.total), 0);
+    const pretty = new Date(day + 'T00:00:00Z').toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' });
+    return `<div class="daily-card">
+      <div class="d-day">${esc(pretty)} · ${dayTotal}</div>
+      ${items.map(r => `
+        <div class="d-role">
+          <span class="lbl">${esc(r.role)}</span>
+          <span class="val">${r.total}<span class="sub">(${r.with_loc}📍)</span></span>
+        </div>`).join('')}
+    </div>`;
+  }).join('');
+}
+
+async function refreshDailyRegistration(){
+  const rows = await fetchDailyRegistration();
+  renderDailyRegistration(rows);
+}
+
 // -------- REGISTRAR ACTION MODAL --------
-let pendingAction = null; // { action, type, id, name }
+let pendingAction = null;
 const regModal = document.getElementById('registrarModal');
 
 window.openRegistrarAction = (action, type, id, name) => {
@@ -906,7 +997,6 @@ document.getElementById('regModalConfirm').addEventListener('click', async () =>
   }
 });
 
-// Legacy delete hook (kept for any old inline calls)
 window.deletePerson = (type, id, name) => window.openRegistrarAction('delete', type, id, name);
 
 // ADMIN ACTIVITY
@@ -1015,7 +1105,7 @@ document.getElementById('publishBtn').addEventListener('click', async () => {
   finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> <span data-i18n="btn.publish">Publish</span>'; applyI18n(); }
 });
 
-// LECTURER DETAIL VIEW (bottom of Lecturers tab)
+// LECTURER DETAIL VIEW
 function populateLecSelect(){
   const sel = document.getElementById('lecSelect');
   if (!allLecturers.length) { sel.innerHTML = '<option value="">— No lecturers —</option>'; return; }
@@ -1057,6 +1147,56 @@ function renderLecturerActivity(a){
 document.getElementById('lecSelect').addEventListener('change', loadLecturerActivity);
 document.getElementById('loadLecBtn').addEventListener('click', loadLecturerActivity);
 
+// -------- LOCATION LOGS MODAL --------
+const logModal = document.getElementById('logModal');
+document.getElementById('openLogsBtn').addEventListener('click', async () => {
+  logModal.classList.remove('hidden');
+  const tb = document.getElementById('logModalBody');
+  const count = document.getElementById('logModalCount');
+  tb.innerHTML = '<tr><td colspan="7" class="empty-row">Loading…</td></tr>';
+  count.textContent = '—';
+  const rows = await fetchAccessLogs(500);
+  count.textContent = rows.length + ' records';
+  if (!rows.length) {
+    tb.innerHTML = '<tr><td colspan="7" class="empty-row">No logs yet.</td></tr>';
+    return;
+  }
+  tb.innerHTML = rows.map(r => {
+    const d = new Date(r.accessed_at);
+    const dateStr = d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+    const timeStr = d.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+    const hasGeo = r.latitude != null && r.longitude != null;
+    const locParts = [r.city, r.region, r.country].filter(Boolean);
+    const locStr = locParts.length ? locParts.join(', ') : (hasGeo ? '—' : 'No GPS');
+    const geoPill = hasGeo
+      ? `<span class="geo-pill ok">GPS</span>`
+      : `<span class="geo-pill no">No GPS</span>`;
+    const latLon = hasGeo
+      ? `${Number(r.latitude).toFixed(4)}, ${Number(r.longitude).toFixed(4)}`
+      : '—';
+    const acc = r.accuracy_m != null ? Math.round(r.accuracy_m) + ' m' : '—';
+    const dev = [
+      r.platform ? r.platform : '',
+      r.language ? r.language : ''
+    ].filter(Boolean).join(' · ') || '—';
+    return `<tr>
+      <td>${esc(dateStr)}</td>
+      <td>${esc(timeStr)}</td>
+      <td><span class="pill ${r.role==='Student'?'blue':r.role==='Lecturer'?'purple':r.role==='Staff'?'teal':'gray'}">${esc(r.role)}</span></td>
+      <td class="addr">${esc(locStr)} ${geoPill}</td>
+      <td>${esc(latLon)}</td>
+      <td>${esc(acc)}</td>
+      <td style="font-size:11px;color:#5b6f8c;">${esc(dev)}</td>
+    </tr>`;
+  }).join('');
+});
+document.getElementById('logModalClose').addEventListener('click', () => {
+  logModal.classList.add('hidden');
+});
+logModal.addEventListener('click', (e) => {
+  if (e.target === logModal) logModal.classList.add('hidden');
+});
+
 // LOAD ALL
 async function loadAll(){
   hideError();
@@ -1080,6 +1220,7 @@ async function loadAll(){
 }
 document.getElementById('refreshBtn').addEventListener('click', () => {
   loadAll();
+  refreshDailyRegistration();
   if (currentView === 'adminactivity') loadAdminActivity();
   if (currentView === 'lecturers' && document.getElementById('lecSelect').value) loadLecturerActivity();
 });
